@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 router.get("/", (req, res) => {
-  res.send("hello world from Posts");
+  res.send(  res.customData + "hello world from Posts");
 });
 
 router.post("/", (req, res) => {

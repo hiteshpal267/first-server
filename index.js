@@ -28,6 +28,8 @@ function authenticate(req, res, next) {
   res.end();
 }
 
+
+
 app.use("/users", middlewareToAddHelloWorldText, userRoutes);
 app.use("/posts", authenticate, middlewareToAddHelloWorldText, postRoutes);
 
