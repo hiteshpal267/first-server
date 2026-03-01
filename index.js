@@ -16,8 +16,20 @@ const postRoutes = require("./routes/postRoutes");
 //   res.send("Hello Users");
 // });
 
-app.use("/users", userRoutes);
-app.use("/posts", postRoutes);
+function middlewareToAddHelloWorldText(req, res, next) {
+  res.customData = "This is addeed using middleware\n";
+  next();
+}
+
+function authenticate(req, res, next) {
+  // write code  for authentication that will always failed
+  res.statusCode = 401;
+  res.write("Authentication failed\n");
+  res.end();
+}
+
+app.use("/users", middlewareToAddHelloWorldText, userRoutes);
+app.use("/posts", authenticate, middlewareToAddHelloWorldText, postRoutes);
 
 app.listen(3030, () => {
   console.log("server is running on http:localhost:3030");
