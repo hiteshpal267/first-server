@@ -1,49 +1,24 @@
-const http = require("http");
-// const fs = require("fs");
+const express = require("express");
+const app = express();
 
-const validHTMLPage = ` <!DOCTYPE html>
-<html>
-<head>
-    <title>Node JS Test</title>
-</head>
-<body>
-    <h1>Welcome to Node JS</h1>
-    <p>Node JS is a JavaScript runtime.</p>
-</body>
-</html>
-`;
+const userRoutes = require("./routes/userRoutes");
+const postRoutes = require("./routes/postRoutes");
 
-const server = http.createServer((req, res) => {
-  if (req.url === "/") {
-    if (req.method === "GET") {
-      res.writeHead(200, {
-        "Content-type": "text/html",
-      });
-      //   res.write("Hello world");
-      res.write(validHTMLPage);
-      res.end();
-    } else if (req.method === "POST") {
-      res.write("Hello world POST");
-      res.end();
-    } else if (req.method === "PUT") {
-      res.write("Hello world PUT");
-      res.end();
-    } else {
-      res.write("Method not allowed");
-      res.end();
-    }
-  } else if (req.url === "/home") {
-    res.write("Welcome to Home page");
-    res.end();
-  } else if (req.url === "/about") {
-    res.write("Welcome to About Page");
-    res.end();
-  } else {
-    res.write("Page not found");
-    res.end();
-  }
-});
+// app.get("/", (req, res) => {
+//   res.send("Hello World");
+// });
 
-server.listen(3030, () => {
-  console.log("Server is listening on the port 3030");
+// app.post("/", (req, res) => {
+//   res.send("Got a POST request");
+// });
+
+// app.get("/users", (req, res) => {
+//   res.send("Hello Users");
+// });
+
+app.use("/users", userRoutes);
+app.use("/posts", postRoutes);
+
+app.listen(3030, () => {
+  console.log("server is running on http:localhost:3030");
 });
